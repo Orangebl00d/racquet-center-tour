@@ -60,7 +60,7 @@
       const paneThumb=image('','glazing');
       paneThumb.src=panes.src;
       thumb.after(paneThumb);
-      const frame={id,node,glass,fence,thumb};
+      const frame={id,node,glass,fence,thumb,panes,paneThumb};
       const anticipate=()=>warm(frame,document.getElementById('tour').classList.contains('comparison'));
       tile.addEventListener('pointerenter',anticipate);
       tile.addEventListener('focus',anticipate);
@@ -128,5 +128,11 @@
     return ready;
   }
   const preload = i => get(frames[i],false,'low').catch(()=>{});
-  window.pictures = {mount, show, preload, mediaPath, get ready(){return ready}};
+  function setTint(percent) {
+    window.glazing.tint=percent;
+    for(const {id,panes,paneThumb} of frames){
+      panes.src=paneThumb.src=window.glazing.url(id);
+    }
+  }
+  window.pictures = {mount, show, preload, mediaPath, setTint, get ready(){return ready}};
 })();

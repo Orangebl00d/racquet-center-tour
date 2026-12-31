@@ -153,7 +153,7 @@
     'See how the enclosure looks from the sidewalk.',
     'Look across the glass dividers from the baseline.',
     'See open-air tennis between the two roofs.',
-    'See clear padel glass on the right and tinted PICKLEGLASS across the lawn.',
+    'See clear padel glass on the right and PICKLEGLASS across the lawn.',
     'Step beneath the canopy over six pickleball courts.'
   ];
   const stops = [...document.querySelectorAll('#stops .stop')];
@@ -166,7 +166,8 @@
     tourHelp:'Tour tips and quick ways to explore.',
     plan:'Find a court on the map or check canopy coverage.',
     walk:() => walking() ? 'Return to the still views.' : 'Move through the courts and look around from this view.',
-    film:'Play or download the tour and site plan films.',
+    tintToggle:'Change the tint on tennis and pickleball glass. Padel stays clear.',
+    film:'View the films and GIF with the default 80% tint.',
     expand:'See the whole image without the menus.',
     shrink:'Bring back the tour controls.',
     guide:'Explore the views through glass and the shade from two canopies.',
@@ -180,7 +181,7 @@
     next:'Next view. You can also use the right arrow key.',
     peel:() => $('peel').getAttribute('aria-pressed') === 'true'
       ? 'Lift the two roofs to see the court layout.' : 'See which courts the two canopies cover.',
-    link:'Share this exact viewpoint and comparison setting.'
+    link:'Share this view with the selected tint and comparison setting.'
   };
   for (const [id,copy] of Object.entries(hints)) describe($(id),copy);
 

@@ -11,7 +11,7 @@
      text:'Fly from the street to the courts, or select a marker to look around.',
      alt:'An aerial view of the entire center, with separate roofs over padel and pickleball.', point:[49.65,59.1], crop:.50},
     {id:'street', name:'Street', title:'From the sidewalk', eyebrow:'Along the north edge',
-     text:'Tinted PICKLEGLASS lines all eight street-facing tennis courts. Compare the view from the sidewalk with a windscreen.',
+     text:'PICKLEGLASS lines all eight street-facing tennis courts. Change the tint or compare the view with a windscreen.',
      alt:'The sidewalk and the long tennis enclosure facing the neighborhood.', point:[28.6,7.27], crop:.47},
     {id:'court', name:'Tennis', title:'From the baseline', eyebrow:'Tennis · Court 4',
      text:'The darker tint behind each baseline gives players a consistent backdrop for tracking the ball. The middle of each sideline stays open.',
@@ -20,8 +20,8 @@
      text:'On the left, a walkway lined with low PICKLEGLASS separates open-air tennis from covered pickleball.',
      alt:'The ninth tennis court, fully uncovered, between the two banks of courts.', point:[70,70.3], crop:.50},
     {id:'padel', name:'Padel', title:'Beside the clubhouse', eyebrow:'Six padel courts',
-     text:'All six padel courts have clear glass. Across the lawn, tinted PICKLEGLASS surrounds the tennis courts.',
-     alt:'Clear padel glass on the right and tinted PICKLEGLASS around tennis across the lawn.', point:[38.86,78.18], crop:.58},
+     text:'All six padel courts have clear glass. Changing the tint here affects only the tennis enclosure across the lawn.',
+     alt:'Clear padel glass on the right and PICKLEGLASS around tennis across the lawn.', point:[38.86,78.18], crop:.58},
     {id:'pickleball', name:'Pickleball', title:'Under the canopy', eyebrow:'Six pickleball courts',
      text:'One canopy covers six courts. Four-foot PICKLEGLASS dividers help stop stray balls without blocking the view across games.',
      alt:'The view across the covered pickleball courts.', point:[84.21,70.3], crop:.51}
@@ -40,6 +40,12 @@
   const view = $('tour');
   const photos = [], thumbs = [], planViews = [], pins = [];
   const isFile = location.protocol === 'file:';
+  const glazing=window.glazing;
+  function readTint(){
+    const value=new URLSearchParams(location.hash.split('?')[1]).get('tint');
+    return ['0','50','80','100'].includes(value)?Number(value):80;
+  }
+  glazing.tint=readTint();
   let current = 0, compare = false, percent = 50, fullscreen = false;
   let walk = null, ready = false, fence = false, slideshow = 0, noticeTimer;
   const text = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
@@ -87,6 +93,36 @@
     planViews.push([pin,row]);
   }
   window.pictures.mount({scenes,photos,thumbs});
+  const tintToggle=$('tintToggle'), tintMenu=$('tintMenu');
+  function openTints(show) {
+    tintMenu.hidden=!show;
+    tintToggle.setAttribute('aria-expanded',String(show));
+    if(show)tintMenu.querySelector(':checked').focus({preventScroll:true});
+  }
+  function syncTint() {
+    const label=glazing.tint===0?'Clear':glazing.tint+'%';
+    text('tintValue',label);
+    tintToggle.setAttribute('aria-label','PICKLEGLASS tint, '+label);
+    $('tintControl').style.setProperty('--tint',glazing.tint/100);
+    tintMenu.querySelector('input[value="'+glazing.tint+'"]').checked=true;
+  }
+  on('tintToggle',()=>openTints(tintMenu.hidden));
+  $('tintLevels').addEventListener('click',event=>{
+    if(event.target.name!=='tint')return;
+    pause();
+    const value=Number(event.target.value);
+    window.pictures.setTint(value);
+    walk?.setTint(value);
+    // A tint choice should be visible immediately even from the all-fence view.
+    if(walk && fence)walk.goto(current,false);
+    if(compare && percent===100)percent=0;
+    touchedSplit=true;
+    render();
+  });
+  for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+    if(!tintMenu.hidden && !$('tintControl').contains(e.target))openTints(false);
+  },true);
+  window.addEventListener('blur',()=>openTints(false));
   const chapterButtons = highlights.map(({name},i)=>{
     const el=btn('chapters','chapter', (i+1)+' of '+highlights.length+' · '+name,()=>showChapter(i));
     el.innerHTML='<span>'+num(i+1)+'</span><b>'+name+'</b>';
@@ -117,7 +153,8 @@
   }
   function updateURL(){
     const modal = $('media').open ? mediaType : $('plans').open ? ($('dimensions').hidden ? 'plan':'section') : '';
-    const hash = modal || (chapter>=0 ? 'guide-'+(chapter+1) : scenes[current].id) + (compare ? '/'+percent : '');
+    const page = modal || (chapter>=0 ? 'guide-'+(chapter+1) : scenes[current].id) + (compare ? '/'+percent : '');
+    const hash=page+(glazing.tint===80?'':'?tint='+glazing.tint);
     if (location.hash !== '#'+hash){
       try {history.replaceState(null,'','#'+hash);} catch {}
     }
@@ -138,7 +175,8 @@
     if (compare && chapter<0){
       const label=scenes[current].id==='padel'?'Tennis wall':scenes[current].name;
       text('heading',label+' · '+(percent===100?'Chain link':percent===0?'PICKLEGLASS':'Side by side'));
-      text('summary',[
+      text('summary',glazing.tint===100 && current!==4 ?
+        'The glass is fully opaque. Choose a lighter tint to see through it.' : [
         'Follow the long wall along the street. Glass opens up the view of the tennis courts.',
         'Watch the tennis courts come into view as you move the divider to the left.',
         'Look beyond the net to see how the glass changes the view from the baseline.',
@@ -152,12 +190,15 @@
   function render(){
     const s = scenes[current];
     const live = !!walk;
+    syncTint();
+    const clear=glazing.tint===0, opaque=glazing.tint===100;
+    const finish=clear?'Clear':opaque?'Opaque':'Tinted';
     cancelAnimationFrame(sweep);
     const guided=chapter>=0;
     const home=!current && !compare && !live;
     // Both alternatives retain the clear padel kit. Name the wall that changes.
     const besidePadel=s.id==='padel';
-    text('glassLabel',besidePadel?'Tennis · Tinted glass':'Tinted PICKLEGLASS™');
+    text('glassLabel',besidePadel?'Tennis · '+finish+' glass':finish+' PICKLEGLASS™');
     text('meshLabel',besidePadel?'Tennis · Chain link':'Chain link + windscreen');
     text('compareLabel',besidePadel?'Compare tennis wall':'Compare glass');
     view.classList.toggle('guided',guided);
@@ -173,6 +214,15 @@
       text('kicker','Guided tour   ·   '+(chapter+1)+' of '+highlights.length+'   ·   '+h.name);
       text('heading',h.title);
       text('summary',h.detail);
+      if(chapter===0 && opaque){
+        text('heading','Privacy along the street');
+        text('summary','At 100% opacity, the tennis courts are screened from the sidewalk. Choose a lighter tint to see through the glass.');
+      }
+      if(chapter===1 && clear){
+        text('heading','A clear view from the baseline');
+        text('summary','Ten-foot PICKLEGLASS panels help contain stray balls. Try a darker tint to see how it changes the backdrop.');
+      }
+      if(chapter===2 && opaque)text('summary','Four-foot glass dividers help keep loose balls out of neighboring games. At 100% opacity, they block the view through the glass.');
     }
     view.classList.toggle('live',ready);
     view.classList.toggle('focus',fullscreen);
@@ -195,7 +245,10 @@
     if (!compare && !guided) {
       text('kicker',s.eyebrow);
       text('heading',s.title);
-      text('summary',ready ? (matchMedia('(pointer:coarse)').matches ? 'Drag to look around. Hold the arrows to walk. Reset view returns to the rendering.' : 'Drag to look around. Walk with W A S D. Reset view returns to the rendering.') : s.text);
+      let summary=s.text;
+      if(current===2 && clear)summary='The panels behind each baseline are clear. Choose a darker tint to see how it changes the backdrop for tracking the ball.';
+      if(current===5 && opaque)summary='One canopy covers six courts. The four-foot PICKLEGLASS dividers are shown at full opacity.';
+      text('summary',ready ? (matchMedia('(pointer:coarse)').matches ? 'Drag to look around. Hold the arrows to walk. Reset view returns to the rendering.' : 'Drag to look around. Walk with W A S D. Reset view returns to the rendering.') : summary);
     }
     window.pictures.show(current,compare,slideshow,guided ? (highlights[chapter+1]?.index ?? 0) : undefined);
     changeSplit(percent);
@@ -336,6 +389,7 @@
   }
   function play(){
     if (walk || chapter>=0) return;
+    openTints(false);
     if (slideshow) return pause();
     if (compare) {compare=false;render()}
     view.classList.add('playing');
@@ -451,7 +505,7 @@
     $('model').hidden=false;
     try {
       walk=window.openWalk($('model'),{
-        index:current, fence, crops:scenes.map(scene=>scene.crop*100+'%'),
+        index:current, fence, tint:glazing.tint, crops:scenes.map(scene=>scene.crop*100+'%'),
         onChange(i,wall){current=i;fence=wall;render()},
         onReady(){ready=true;message('');render()},
         onExit:leaveWalk,
@@ -478,6 +532,10 @@
   });
   document.addEventListener('keydown',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]'))return;
+    if(!tintMenu.hidden){
+      if(e.key==='Escape'){openTints(false);tintToggle.focus({preventScroll:true})}
+      return;
+    }
     if(e.key==='Escape'){
       if(fullscreen) focusImage(false);
       else if(walk) leaveWalk();
@@ -494,12 +552,15 @@
   document.addEventListener('keyup',e=>walk?.move(e.key.toLowerCase(),false));
   function route(){
     pause();
+    openTints(false);
     fullscreen=false;
-    const [slug,ratio]=location.hash.slice(1).split('/');
+    const [slug,ratio]=location.hash.slice(1).split('?')[0].split('/');
+    const tint=readTint();
     const n=scenes.findIndex(s=>s.id===slug);
     if($('plans').open) $('plans').close();
     if($('media').open) $('media').close();
     if(walk) leaveWalk();
+    if(glazing.tint!==tint)window.pictures.setTint(tint);
     const selected=/^guide-(\d+)$/.exec(slug);
     chapter=selected && highlights[+selected[1]-1] ? +selected[1]-1 : -1;
     current=chapter>=0 ? highlights[chapter].index : n<0 ? 0 : n;

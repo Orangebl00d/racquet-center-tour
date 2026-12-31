@@ -93,19 +93,67 @@
     const shapes=faces.map(points=>'<polygon points="'+points+'"/>').join('');
     return '<g fill="url(#smoke)" opacity="'+opacity+'">'+shapes+'</g>';
   }
-  function svg(id) {
+  const levels=[0,50,80,100];
+  let tint=80;
+  // At full opacity the photo underneath contributes no detail. Project the
+  // front of the rails and uprights over each pane, in the same order as the
+  // return walls. Coordinates are camera positions, not construction dimensions.
+  const posts={
+    street:[[239,243,248,254,259,265,272,279,287,297,308,320,334,350,369,394]],
+    court:[[14,34],[69],[95,127,154,181,204],
+      [247,269,286,308,337,360,386,414,447,481,514,541,570,599],[658],[714,750,790,839,870,918,969]],
+    pickleball:[[8,25,54,83,98,124,151,181,199,224,251,269,287,310,336,360,383,403,415,441,465,486],
+      [535,558,582,599,621,647,674,706,740,778,818,866,919,977],
+      [19,48,67,82],[48,97,141,239,289,360,381],[310,335,359,382],[462,527,570,610],
+      [551,600,652,707,762],[859,921,977],[770,922]],
+    padel:[[12,29,49,68,85,102,117,133,147,160,174,187,198,210,221,231,240,249,258,266],[305,326,348]],
+    hero:[[251,263,274,285,296,309,323,336,349,364,379,396,413,432,451,472,493,516,540,563,588,614,641,667,694],
+      [735,749,762,774,785,795,805,814],[249,260,271,282,293,304,314,324,334,344],
+      [371,388,407,426,447,469,495,520,549,579,612,647,685,726,771]],
+    ninth:[[365,407,452,498,520,566,612],[423,453,483,511,542,571],[],[],
+      [33,96,165,217,277,343,408,478,555,626,702,778,859,940],[],[],[],
+      [14,74,129,182,233,287,341]]
+  };
+  function opaquePane(id,face,i){
+    const points=face.split(' ').map(p=>p.split(',').map(Number));
+    const top=points[0], end=points[1];
+    const width=id==='hero'?.7:id==='ninth'?1.9:id==='street'?3:1.8;
+    const uprights=(posts[id][i]||[]).map(x=>{
+      const ys=[];
+      points.forEach(([a,b],k)=>{
+        const [c,d]=points[(k+1)%points.length];
+        if(x>=Math.min(a,c)&&x<Math.max(a,c))ys.push(b+(x-a)/(c-a)*(d-b));
+      });
+      if(ys.length<2)return '';
+      const y=Math.min(...ys),bar=Math.max(...ys)-y;
+      const size=Math.min(width*2,Math.max(.7,bar*.047));
+      return '<rect x="'+(x-size/2).toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+size.toFixed(2)+'" height="'+bar.toFixed(2)+'" fill="url(#metal)"/>';
+    }).join('');
+    return '<polygon points="'+face+'" fill="url(#smoke)" stroke="#0c1011" stroke-linejoin="round" stroke-width="'+width+'"/>'+
+      '<polygon points="'+face+'" fill="url(#sheen)"/>'+uprights+
+      '<path d="M'+top+' L'+end+'" stroke="#ddd4ba" stroke-opacity=".56" stroke-width="'+(width*.4)+'"/>';
+  }
+  function svg(id,percent=80) {
     if(!tennis[id]&&!pickleball[id]) throw Error('Unknown glazing view '+id);
+    if(!levels.includes(percent))throw Error('Unknown glass opacity');
     return '<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1152" viewBox="0 0 1024 576">'+
       '<defs><linearGradient id="smoke" x1="0" y1="0" x2="0.06" y2="1">'+
       '<stop stop-color="#30414a"/><stop offset=".4" stop-color="#13272e"/>'+
-      '<stop offset="1" stop-color="#071819"/></linearGradient></defs>'+
-      panes(tennis[id],.80)+panes(pickleball[id],.70)+'</svg>';
+      '<stop offset="1" stop-color="#071819"/></linearGradient>'+
+      (percent===100?
+        '<linearGradient id="metal"><stop stop-color="#71746a"/><stop offset=".19" stop-color="#222424"/><stop offset=".38" stop-color="#131310"/><stop offset=".88" stop-color="#0b0b09"/><stop offset="1" stop-color="#54534e"/></linearGradient>'+
+        '<linearGradient id="sheen" x1="0" x2="1" y1="0" y2=".35" stop-color="#c4ddf1">'+
+        '<stop stop-opacity="0"/><stop offset=".2" stop-opacity=".08"/><stop offset=".31" stop-opacity=".015"/><stop offset=".7" stop-opacity="0"/><stop offset=".92" stop-opacity=".09"/><stop offset="1" stop-opacity=".035"/></linearGradient>':'')+
+      '</defs>'+
+      (percent===100?[...tennis[id]||[],...pickleball[id]||[]].map((face,i)=>opaquePane(id,face,i)).join(''):
+        panes(tennis[id],percent/100)+panes(pickleball[id],percent/100))+'</svg>';
   }
   const urls=new Map();
-  function url(id) {
-    if(!urls.has(id)) urls.set(id,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id)));
-    return urls.get(id);
+  function url(id,percent=tint) {
+    const key=id+':'+percent;
+    if(!urls.has(key)) urls.set(key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id,percent)));
+    return urls.get(key);
   }
   if(typeof window==='undefined') module.exports={svg};
-  else window.glazing={url};
+  else window.glazing={url,get tint(){return tint},set tint(value){tint=levels.includes(value)?value:80}};
 })();

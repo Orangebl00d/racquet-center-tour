@@ -564,3 +564,79 @@ dd{font-weight:600}
 @media(max-width:735px) and (max-height:610px) and (orientation:portrait){
   #rail #guide{grid-row:1}
 }
+
+/* The tint follows the view across the photographic and live cameras. */
+#tintControl{position:relative;pointer-events:auto;margin-inline-start:auto;margin-inline-end:10px}
+#tintToggle{gap:6px;padding-inline:14px 11px;width:134px}
+#tintToggle strong{font-weight:600;font-variant-numeric:tabular-nums;color:var(--brass)}
+#tintToggle svg{width:15px;height:15px;transition:transform .16s}
+#tintToggle[aria-expanded=true]{background:var(--deep)}
+#tintToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#tintControl i{display:block;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffffaa;background:
+ linear-gradient(135deg,#ffffff30,transparent 45%,#ffffff20 46%,transparent 78%),
+ linear-gradient(rgb(5 20 22 / var(--tint)),rgb(5 20 22 / var(--tint))),
+ linear-gradient(155deg,#ecf6fb 6%,#b4d1d8 52%,#879f9a 52%,#d6e5cb)}
+#tintToggle i{width:17px;height:17px;margin-right:2px}
+#tintMenu{position:absolute;top:calc(100% + 10px);left:0;width:min(298px,100vw - 24px);padding:17px 16px 14px;color:var(--cream);border:1px solid #ffffff35;border-radius:19px;background:#0b211df5;box-shadow:0 10px 38px #02191040;backdrop-filter:blur(20px)}
+#tintMenu fieldset{border:0;margin:0;padding:0;min-width:0}
+#tintMenu legend{font-size:14px;font-weight:550;padding:0 1px;margin-bottom:12px}
+#tintLevels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#tintLevels label{position:relative;cursor:pointer}
+#tintLevels input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#tintLevels span{border-radius:11px;padding:9px 0 8px;display:grid;justify-items:center;gap:7px;font-size:13px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff20}
+#tintLevels i{width:25px;height:25px}
+#tintLevels [value="0"]+span{--tint:0}
+#tintLevels [value="50"]+span{--tint:.5}
+#tintLevels [value="80"]+span{--tint:.8}
+#tintLevels [value="100"]+span{--tint:1}
+#tintLevels label:hover input:not(:checked)+span{background:#ffffff21}
+#tintLevels :checked+span{background:var(--cream);color:var(--deep);font-weight:650}
+#tintLevels :checked+span i{box-shadow:inset 0 0 0 1px #081f2240}
+#tintLevels :focus-visible+span{outline:2px solid var(--brass);outline-offset:2px}
+#tintNote{font-size:12px;line-height:1.4;margin:12px 1px 0;color:#d6e4df}
+#tour.guided #tintMenu{left:auto;right:0}
+#tour.playing #tintControl{visibility:hidden;pointer-events:none}
+#tour.focus header{display:flex;position:absolute;inset:0 0 auto;background:none}
+#tour.focus header>:not(#tintControl){display:none}
+#tour.focus #tintControl{margin:0}
+@media(max-width:1050px){
+  .identity .overline{display:none}
+  #tintToggle{width:128px}
+}
+@media(max-width:805px){
+  #tintControl{position:static;margin-right:0}
+  #tour #tintMenu{top:calc(100% + 1px);left:50%;right:auto;transform:translateX(-50%)}
+  #tintToggle{font-size:12px;width:102px;height:38px;padding-inline:12px 9px;gap:5px}
+  #tour:not(.guided) #tintToggle i{display:none}
+  #tour header{gap:6px}
+}
+@media(max-width:690px){
+  #tour header .actions{gap:4px}
+  #tour header .actions .action,#tour header .actions .icon{width:36px;height:37px;padding:0}
+  #tour header .actions .action svg{display:block;width:18px;height:18px}
+  #tour header .actions .action span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #tour #logo{width:clamp(75px,21vw,116px)}
+  #tour #tintToggle{padding:0 9px;gap:4px;width:77px}
+  #tour.guided #tintToggle{width:auto}
+  #tour #tintMenu{padding:10px 12px 9px}
+  #tintMenu legend{font-size:13px;margin-bottom:8px}
+  #tintNote{margin-top:7px}
+  #tintLevels span{padding:8px 3px;display:flex;align-items:center;justify-content:center;gap:4px;min-height:43px;font-size:12px}
+  #tintLevels i{width:18px;height:18px}
+  #tour:not(.guided) #tintToggle svg{display:none}
+  #tour header{gap:5px}
+}
+@media(max-width:414px){
+  #tour header .actions .action,#tour header .actions .icon{width:33px;height:36px}
+  #tour header .actions{gap:3px}
+  #tour header{gap:4px}
+  #tour #tintToggle{width:72px;padding:0 7px;height:36px}
+  #tour.guided #tintToggle i{display:none}
+}
+@media(max-width:367px){
+  #tour #logo{width:62px}
+  #tour header .actions .action,#tour header .actions .icon{width:29px;height:34px}
+  #tour header .actions{gap:2px}
+  #tour #tintToggle{width:66px;padding:0 5px;font-size:11px}
+  #tour header{gap:3px}
+}

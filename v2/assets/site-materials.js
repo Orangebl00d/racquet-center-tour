@@ -27,6 +27,7 @@ window.dressSite = function(T,world,stills){
     m.colorSpace=T.SRGBColorSpace;m.repeat.setScalar(grass?.25:.38);return m;
   }
   const yard=grain(59,true), cement=grain(23,false);
+  const pickleGlass=new Set();
   scene.traverse(o=>{
     if(o.isMesh){
       const m=o.material,key=o.name;
@@ -39,7 +40,7 @@ window.dressSite = function(T,world,stills){
       if(key.startsWith('court:')) {m.roughness=.88;m.color.setRGB(.92,.94,.98)}
       if(o.userData.glass){
         const tint=/^glass:pct(\d+):/.exec(key);
-        if(tint)m.opacity=Number(tint[1])/100;
+        if(tint)pickleGlass.add(m);
         m.envMapIntensity=.84;m.roughness=.085;
       }
       if(key==='netTape') m.color.set('#eeeae0');
@@ -49,6 +50,13 @@ window.dressSite = function(T,world,stills){
     if(o.isHemisphereLight)o.intensity=.74;
     if(o.isDirectionalLight){o.intensity=3.28;o.shadow.radius=stills?2.8:1.8}
   });
+  // Only PICKLEGLASS uses the percentage material. Clear keeps the
+  // renderer's subtle reflection, identical to the separate padel kits.
+  window.setPickleTint=percent=>{
+    if(![0,50,80,100].includes(percent))return;
+    for(const material of pickleGlass)material.opacity = percent===0 ? 0.08 : percent/100;
+  };
+  window.setPickleTint(80);
   if(window.addLandscape)window.addLandscape(T,scene);
   scene.environmentIntensity=.76;
   scene.backgroundIntensity=1.62;

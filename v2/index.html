@@ -46,10 +46,28 @@
   <main id="tour">
     <header>
       <div class="identity"><img id="logo" alt="PICKLETILE"><span class="overline">Racquet courts</span></div>
+      <div id="tintControl">
+        <button class="action" id="tintToggle" aria-controls="tintMenu" aria-expanded="false">
+          <i aria-hidden="true"></i>Tint <strong id="tintValue">80%</strong>
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div id="tintMenu" hidden>
+          <fieldset aria-describedby="tintNote">
+            <legend>PICKLEGLASS tint</legend>
+            <div id="tintLevels">
+              <label><input type="radio" name="tint" value="0"><span><i></i>Clear</span></label>
+              <label><input type="radio" name="tint" value="50"><span><i></i>50%</span></label>
+              <label><input type="radio" name="tint" value="80" checked><span><i></i>80%</span></label>
+              <label><input type="radio" name="tint" value="100"><span><i></i>100%</span></label>
+            </div>
+          </fieldset>
+          <p id="tintNote">Tennis and pickleball only. Padel stays clear.</p>
+        </div>
+      </div>
       <nav aria-label="Explore the project" class="actions">
-        <button id="plan" class="action"><svg><use href="#i-map"/></svg>Site plan</button>
+        <button id="plan" class="action"><svg><use href="#i-map"/></svg><span>Site plan</span></button>
         <button id="walk" class="action"><svg><use href="#i-box"/></svg><span>3D walk</span></button>
-        <button id="film" class="action"><svg><use href="#i-film"/></svg>Film</button>
+        <button id="film" class="action"><svg><use href="#i-film"/></svg><span>Film</span></button>
         <button id="expand" class="icon" title="View full rendering" aria-label="View full rendering"><svg><use href="#i-expand"/></svg></button>
       </nav>
       <button id="exitGuide" class="action" hidden>Exit tour <svg><use href="#i-close"/></svg></button>
@@ -139,7 +157,7 @@
       <button class="icon close" aria-label="Close film"><svg><use href="#i-close"/></svg></button>
     </div>
     <div class="screen"><video id="video" controls playsinline preload="none"></video><img id="clip" alt="Short animated tour of Biscayne Shores" hidden></div>
-    <div class="panelFoot"><span>Biscayne Shores and Gardens</span><a id="save"><svg><use href="#i-download"/></svg><span>Download film</span></a></div>
+    <div class="panelFoot"><span>PICKLEGLASS · 80% tint</span><a id="save"><svg><use href="#i-download"/></svg><span>Download film</span></a></div>
   </dialog>
   <noscript>Enable JavaScript to view this interactive tour.</noscript>
 </body>

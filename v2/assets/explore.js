@@ -38,7 +38,7 @@
   // In the single-file edition, local data/ paths are packed as object URLs.
   // Only the embedded document needs these two translations. Its renderer is
   // otherwise identical to the hosted edition, with no change to walk.js.
-  function usePackedData(frame, asset) {
+  function usePackedData(frame, asset, getTint) {
     const plate=frame.document.getElementById('stillGlass');
     const panes=frame.document.getElementById('panes');
     new frame.MutationObserver(()=>{panes.style.opacity=plate.style.opacity})
@@ -48,17 +48,23 @@
     frame.fetch = (input, init) => fetchFile(local(input), init);
     const prototype = frame.HTMLImageElement.prototype;
     const src = Object.getOwnPropertyDescriptor(prototype, 'src');
+    let view;
+    function refreshPanes(){
+      if(!view) return panes.removeAttribute('src');
+      const next=window.glazing.url(view,getTint());
+      if(panes.getAttribute('src')!==next) src.set.call(panes,next);
+    }
     Object.defineProperty(prototype, 'src', {
       ...src,
       set(path) {
         if(this===plate){
-          const id=/stills\/([\w-]+)\.jpg$/.exec(path)?.[1];
-          if(id) src.set.call(panes,window.glazing.url(id));
-          else panes.removeAttribute('src');
+          view=/stills\/([\w-]+)\.jpg$/.exec(path)?.[1];
+          refreshPanes();
         }
         src.set.call(this, local(path));
       }
     });
+    return refreshPanes;
   }
 
   window.openWalk = function openWalk(host, options = {}) {
@@ -68,6 +74,8 @@
     iframe.style.cssText = 'width:100%;height:100%;display:block;border:0';
     const failure = '3D is unavailable in this browser. You can still explore all six rendered views.';
     let index = options.index ?? 0, fence = Boolean(options.fence);
+    const tints = [0,50,80,100];
+    let tint = tints.includes(options.tint) ? options.tint : 80, refreshPanes;
     let frame, doc, observer, poll, watchdog, controls, ready = false, closed = false;
 
     function stopWaiting() {
@@ -82,7 +90,7 @@
       stopWaiting();
       window.removeEventListener('blur', releaseKeys);
       iframe.remove();
-      frame = doc = controls = observer = null;
+      frame = doc = controls = observer = refreshPanes = null;
     }
 
     function fail() {
@@ -114,6 +122,13 @@
 
     function setWall() {
       doc.querySelector(fence ? '#wall [data-v="fence"]' : '#wall [data-v="glass"]')?.click();
+    }
+
+    function setTint(percent) {
+      if (closed || !tints.includes(percent)) return;
+      tint = percent;
+      frame?.setPickleTint?.(tint);
+      refreshPanes?.();
     }
 
     function reset() {
@@ -152,6 +167,8 @@
       const canvas = doc.querySelector('#stage canvas');
       if (!api.live || !canvas || !controls) return fail();
       stopWaiting();
+      // Also cover choices made while the model or shaders were loading.
+      setTint(tint);
       ready = true;
       canvas.addEventListener('webglcontextlost', fail, {once:true});
       focus();
@@ -167,7 +184,7 @@
         frame.addEventListener('keydown', handleKey, true);
         window.addEventListener('blur', releaseKeys);
         const source = asset('assets/walk.js');
-        usePackedData(frame, path => asset(window.pictures.mediaPath(path)));
+        refreshPanes = usePackedData(frame, path => asset(window.pictures.mediaPath(path)), () => tint);
 
         // The buttons are created in a single pass before GPU initialization.
         // Choosing a stop here starts there without a flight from the aerial.
@@ -195,6 +212,6 @@
     watchdog = setTimeout(fail, 90000);
     iframe.srcdoc = shell;
     host.append(iframe);
-    return {goto, reset, move, destroy};
+    return {goto, setTint, reset, move, destroy};
   };
 })();

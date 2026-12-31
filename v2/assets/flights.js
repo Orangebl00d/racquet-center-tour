@@ -20,7 +20,9 @@
     video.disablePictureInPicture=true;
     video.preload='auto';
     video.dataset.portrait=String(portrait);
-    video.src=window.asset('data/walk/flights/'+scene.id+(portrait?'-portrait':'')+'.mp4');
+    const tint=window.glazing.tint;
+    const folder=tint===80?'':tint+'/';
+    video.src=window.asset('data/walk/flights/'+folder+scene.id+(portrait?'-portrait':'')+'.mp4');
     return video;
   }
   window.startFlights=({view,scenes,current,arrive})=>{
