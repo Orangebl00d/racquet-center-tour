@@ -1,0 +1,149 @@
+{
+  "title": "Biscayne Shores and Gardens",
+  "place": "Miami, Florida",
+  "product": "PICKLEGLASS",
+  "fenceShort": "Chain link",
+  "draft": false,
+  "credit": "Imagery: Esri, Maxar, Earthstar Geographics",
+  "sky": "sky.jpg",
+  "stops": [
+    {
+      "id": "hero",
+      "label": "From above",
+      "caption": "Nine open-air tennis courts. Six padel courts and six pickleball courts.",
+      "camera": {
+        "pos": [
+          -120,
+          380,
+          180
+        ],
+        "target": [
+          255,
+          -5,
+          0
+        ],
+        "fovDeg": 46
+      },
+      "glass": "stills/hero.jpg",
+      "fence": "stills/hero__fence.jpg",
+      "flip": false
+    },
+    {
+      "id": "street",
+      "label": "From the street",
+      "caption": "The side the homes across the street look at. *Switch the wall and look again.*",
+      "camera": {
+        "pos": [
+          118,
+          141,
+          5.6
+        ],
+        "target": [
+          230,
+          70,
+          7
+        ],
+        "fovDeg": 62
+      },
+      "glass": "stills/street.jpg",
+      "fence": "stills/street__fence.jpg",
+      "flip": true
+    },
+    {
+      "id": "court",
+      "label": "On the tennis courts",
+      "caption": "Court four faces the new open-air ninth court.",
+      "camera": {
+        "pos": [
+          190,
+          92,
+          5.6
+        ],
+        "target": [
+          330,
+          -30,
+          9
+        ],
+        "fovDeg": 64
+      },
+      "glass": "stills/court.jpg",
+      "fence": "stills/court__fence.jpg",
+      "flip": true
+    },
+    {
+      "id": "ninth",
+      "label": "Court nine",
+      "caption": "Open-air tennis between the two canopies.",
+      "camera": {
+        "pos": [
+          353,
+          41,
+          122
+        ],
+        "target": [
+          354,
+          -62,
+          0
+        ],
+        "fovDeg": 53
+      },
+      "glass": "stills/ninth.jpg",
+      "fence": "stills/ninth__fence.jpg",
+      "flip": true
+    },
+    {
+      "id": "padel",
+      "label": "At the padel courts",
+      "caption": "Six padel courts in a row beside the clubhouse, *five of them under the canopy.*",
+      "camera": {
+        "pos": [
+          71,
+          -38,
+          5.6
+        ],
+        "target": [
+          230,
+          -96,
+          9
+        ],
+        "fovDeg": 62
+      },
+      "glass": "stills/padel.jpg",
+      "fence": "stills/padel__fence.jpg",
+      "flip": false
+    },
+    {
+      "id": "pickleball",
+      "label": "Under the canopy",
+      "caption": "On the pickleball courts under the canopy, *the same court two ways.*",
+      "camera": {
+        "pos": [
+          398,
+          -112,
+          5.6
+        ],
+        "target": [
+          462,
+          -30,
+          6
+        ],
+        "fovDeg": 66
+      },
+      "glass": "stills/pickleball.jpg",
+      "fence": "stills/pickleball__fence.jpg",
+      "flip": true
+    }
+  ],
+  "media": {
+    "poster": "stills/hero.jpg",
+    "names": {
+      "video": "Biscayne_Shores_Tour.mp4",
+      "gif": "Biscayne_Shores_Tour.gif",
+      "film": "Biscayne_Shores_Plan.mp4"
+    },
+    "video": "media/tour.mp4",
+    "gif": "media/tour.gif",
+    "film": "media/film.mp4",
+    "filmPoster": "media/film.jpg"
+  }
+}

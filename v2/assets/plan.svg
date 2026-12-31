@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1140" height="660" viewBox="0 0 570 330">
+  <!-- Biscayne Shores site plan in feet. Upper left at (-45,165), plan north up. -->
+  <style>#open:target + #roofs { display: none }</style>
+  <defs>
+    <linearGradient id="bsH">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".058" stop-color="white"/>
+      <stop offset=".943" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bsV" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".09" stop-color="white"/>
+      <stop offset=".915" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bsAlong" maskUnits="userSpaceOnUse" x="-45" y="-165" width="570" height="330">
+      <rect x="-45" y="-165" width="570" height="330" fill="url(#bsV)"/>
+    </mask>
+    <mask id="bsEdge" maskUnits="userSpaceOnUse" x="-45" y="-165" width="570" height="330">
+      <rect x="-45" y="-165" width="570" height="330" fill="url(#bsH)" mask="url(#bsAlong)"/>
+    </mask>
+    <linearGradient id="bsPlay" x2=".32" y2="1">
+      <stop stop-color="#345f80"/><stop offset="1" stop-color="#204866"/>
+    </linearGradient>
+    <linearGradient id="bsTurf" x2=".05" y2=".98">
+      <stop stop-color="#81a78c"/><stop offset="1" stop-color="#58846e"/>
+    </linearGradient>
+    <linearGradient id="bsRoof" x2=".84" y2=".1">
+      <stop stop-color="#fff8da" stop-opacity=".75"/><stop offset="1" stop-color="#fffdf0" stop-opacity=".23"/>
+    </linearGradient>
+    <pattern id="bsStalls" width="18" height="9" y="-35" patternUnits="userSpaceOnUse"><rect width="18" height=".55" fill="#f5f3eb"/></pattern>
+    <pattern id="bsStone" patternUnits="userSpaceOnUse" width="5" height="4">
+      <rect width="5" height="4" fill="#e8e0ce"/>
+      <path d="M0 0H5M0 2H5M.05 0V2M2.55 2V4" stroke="#bcb8a4" stroke-width=".12" stroke-opacity=".65" fill="none"/>
+    </pattern>
+    <pattern id="bsLawn" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(35)">
+      <path d="M0 0V4" stroke="#56765c" stroke-width=".22" opacity=".65"/>
+    </pattern>
+    <pattern id="bsGround" width="3.6" height="3.6" patternUnits="userSpaceOnUse">
+      <circle cx=".65" cy=".5" r=".13" fill="#223f37"/><circle cx="2.56" cy="2.3" r=".14" fill="#223f37"/>
+    </pattern>
+    <g id="bsPlant" fill="#669067" stroke="#446947" stroke-width=".13">
+      <path d="M0 0Q-2 .1-1.38 1.57Q-.27 1.79 0 0Z M0 0Q-.65-1.45.49-1.94Q1.45-.78 0 0Z M0 0Q.75-1.19 1.81-.7Q1.66.48 0 0Z"/>
+      <path fill="#a4b47c" d="M0 0Q-.52-1.36-1.84-1.05Q-1.83.08 0 0Z M0 0Q1.64-.23 1.58 1.24Q.46 1.54 0 0Z M0 0Q-1.08.84 0 1.95Q1 .81 0 0Z"/>
+    </g>
+    <pattern id="bsBorder" width="4.5" height="7" patternUnits="userSpaceOnUse">
+      <rect width="4.5" height="7" fill="#46634d"/>
+      <use xlink:href="#bsPlant" x="2.25" y="1.8"/><use xlink:href="#bsPlant" transform="translate(2.2 5.1) rotate(-41)"/>
+    </pattern>
+    <g id="bsCanopyTree" stroke="#456447" stroke-width=".26">
+      <path fill="#9aaa79" d="M-15-1Q-18-5-12-8Q-10-14-5-13Q0-18 6-12Q14-15 13-8Q20-1 14 4Q14 11 9 11Q5 18 0 14Q-6 18-10 12Q-18 13-14 6Q-20 2-15-1Z"/>
+      <path fill="url(#bsGround)" d="M-15-1Q-18-5-12-8Q-10-14-5-13Q0-18 6-12Q14-15 13-8Q20-1 14 4Q14 11 9 11Q5 18 0 14Q-6 18-10 12Q-18 13-14 6Q-20 2-15-1Z"/>
+      <path fill="none" d="M0 0L-12 9L-9 4M-5 4L-9 10M0 0L-13-3M-10-2L-14 0M-8-2L-11-6M0 0L-5-11M-3-7L-2-11M-3-7L-7-9M0 0L3 12M1 4L-3 10M2 9L6 12M0 0L12 7M7 4L11 4M0 0L11-7M6-4L7-10M8-5L13-5"/>
+    </g>
+    <g id="bsCar" stroke="#687575" stroke-width=".26">
+      <rect x="-7.6" y="-3.2" rx="1.6" width="16" height="6.9" fill="#465452" opacity=".17" stroke="none"/>
+      <rect x="-8" y="-3" rx="1.6" width="16" height="6" fill="#ecebe4"/>
+      <path d="M-5.6-2.45L3-2.45Q5.6-2 5.6 0Q5.6 2 3 2.45H-5.6Q-6.6 1-5.6-2.45" fill="#929f9c"/>
+      <rect x="-3.8" y="-2" rx=".6" width="7" height="4" fill="#edece4"/>
+    </g>
+    <g id="bsBench">
+      <rect x="-.35" y="-2.3" width="2.3" height="6.4" fill="#57553b" opacity=".22"/>
+      <rect x="-.95" y="-3" width="1.9" height="6" fill="#b7814e" stroke="#5d4933" stroke-width=".26"/>
+      <path d="M-.3-3V3M.3-3V3M-1.2-2.4H1.2M-1.2 2.4H1.2" stroke="#493a28" stroke-width=".24"/>
+    </g>
+    <g id="bsTennis">
+      <rect x="-18" y="-39" width="36" height="78" fill="url(#bsPlay)" stroke="#fffdf1" stroke-width=".9"/>
+      <path d="M-13.5-39V39M13.5-39V39M-13.5-21H13.5M-13.5 21H13.5M0-21V21" stroke="#fffdf1" stroke-width=".74" fill="none"/>
+      <path d="M-21 0H21L23 2.5H-19Z" fill="#132c31" opacity=".18"/>
+      <path d="M-21 0H21" stroke="#132c31" stroke-width="1.35"/>
+      <path d="M-21 0H21" stroke="#fefdef" stroke-width=".23"/>
+      <circle cx="-21" r=".68" fill="#142e32"/><circle cx="21" r=".68" fill="#142e32"/>
+    </g>
+    <g id="bsColumn">
+      <rect x="-.9" y="-.9" width="1.8" height="1.8" fill="#1f3738" stroke="#fffee8" stroke-width=".25"/>
+    </g>
+    <g id="bsLeaf">
+      <path d="M0 0Q-4 8 2 15Q5 6 0 0" fill="#628663" stroke="#395f43" stroke-width=".32"/>
+      <path d="M0 0Q-1.1 6 2 15" fill="none" stroke="#c6ce93" stroke-width=".6"/>
+    </g>
+    <g id="bsPalm">
+      <use xlink:href="#bsLeaf" transform="rotate(0) scale(1)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(33) scale(.82)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(65) scale(1)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(98) scale(.82)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(131) scale(1)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(164) scale(.82)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(196) scale(1)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(229) scale(.82)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(262) scale(1)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(295) scale(.82)"/>
+      <use xlink:href="#bsLeaf" transform="rotate(327) scale(1)"/>
+      <circle r="1.5" fill="#5e7c4e"/>
+    </g>
+    <g id="bsPadel">
+      <rect x="-16.404" y="-32.808" width="32.808" height="65.616" fill="url(#bsPlay)" stroke="#183934" stroke-width="1.45"/>
+      <path d="M-15.8-22.97H15.8M-15.8 22.97H15.8M0-23.5V23.5" stroke="#fffbec" stroke-width=".85"/>
+      <path d="M-16.404 0H16.404" stroke="#102f36" stroke-width="1.3"/>
+      <path d="M-15.85-12.9V-32.2H15.85V-12.9M-15.85 12.9V32.2H15.85V12.9" fill="none" stroke="#779998" stroke-width=".55"/>
+      <path d="M-16.404-2.6V2.6M16.404-2.6V2.6" stroke="#ddd8c7" stroke-width="1.8"/>
+    </g>
+    <g id="bsPickle">
+      <rect x="-10" y="-22" width="20" height="44" fill="#19496b" stroke="#fffeeb" stroke-width=".9"/>
+      <rect x="-9.65" y="-7" width="19.3" height="14" fill="#6493ab"/>
+      <path d="M-10-7H10M-10 7H10M0-22V-7M0 7V22" fill="none" stroke="#fffdf1" stroke-width=".83"/>
+      <path d="M-11 0H11" stroke="#0e262c" stroke-width="1.2"/>
+      <circle cx="-11" r=".76" fill="#142e32"/><circle cx="11" r=".76" fill="#142e32"/>
+    </g>
+    <g id="bsBay">
+      <path d="M-20-35H20L0 0Z" fill="#fff7cf" fill-opacity=".42"/>
+      <path d="M-20-35V35L0 0Z" fill="url(#bsRoof)"/>
+      <path d="M-20 35H20L0 0Z" fill="#fcfbef" fill-opacity=".3"/>
+      <path d="M20 35V-35L0 0Z" fill="#c3d9d2" fill-opacity=".25"/>
+      <path d="M-20 35L20-35M-20-35L20 35" stroke="#fffcec" stroke-width=".89" stroke-opacity=".95"/>
+      <circle r="1.3" fill="#fffde2" stroke="#4c6454" stroke-width=".5"/>
+    </g>
+  </defs>
+  <g transform="translate(45 165) scale(1 -1)">
+    <g mask="url(#bsEdge)">
+      <rect x="-45" y="-165" width="570" height="330" fill="#dbe3c3"/>
+      <rect x="-45" y="-165" width="570" height="330" fill="url(#bsGround)" opacity=".48"/>
+      <path d="M-45 153H525V165H-45ZM9 145H239V153H9ZM308 145H492V153H308ZM-45-128H-18V80H-38V145H-45Z" fill="#bfc7c3"/>
+      <rect x="-40" y="-35" width="18" height="105" fill="url(#bsStalls)"/>
+      <use xlink:href="#bsCar" x="-31" y="-8"/><use xlink:href="#bsCar" x="-31" y="28"/><use xlink:href="#bsCar" x="-31" y="55"/>
+      <path fill="url(#bsStone)" stroke="#b5b49f" stroke-width=".48" d="M-45 137H525V145H-45Z M-45-143H490V-135H-45Z M-40-125H-12V-45H-40Z M487-113H525V-107H487Z M487 124H525V130H487Z"/>
+      <path fill="url(#bsStone)" stroke="#b7b39e" stroke-width=".5" d="M-5 137H0V0H480V137H487V-135H480V-7H324V-131H70V-57H-5Z"/>
+      <path d="M0-50H60V-12H0Z M82-49H312V-12H82Z" fill="#bacb9c" stroke="#758960" stroke-width=".55"/>
+      <path d="M0-50H60V-12H0Z M82-49H312V-12H82Z" fill="url(#bsLawn)"/>
+      <path d="M0-50H60V-47H0ZM0-15H60V-12H0ZM82-49H312V-46H82ZM82-15H312V-12H82Z" fill="url(#bsBorder)" opacity=".82"/>
+      <path fill="#cfbd94" stroke="#ceb585" stroke-width=".5" d="M525 84.4L519.4 84.7 509.5 83.9 501.9 78.3 499.9 69.8 502.5 62 505.6 55.8 507.6 49.3 510.8 41.7 518 35.7 525 35Z"/>
+      <use xlink:href="#bsCanopyTree" x="505" y="112"/>
+      <use xlink:href="#bsCanopyTree" x="508" y="14"/>
+      <use xlink:href="#bsCanopyTree" x="520" y="-52"/>
+      <use xlink:href="#bsPalm" x="512" y="-92"/>
+      <use xlink:href="#bsPalm" x="538" y="-122"/>
+      <use xlink:href="#bsPalm" x="505" y="60"/>
+    </g>
+    <g id="bsBenches">
+      <use xlink:href="#bsBench" transform="translate(94.5 -10)rotate(90)"/>
+      <use xlink:href="#bsBench" transform="translate(94.5 -51)rotate(270)"/>
+      <use xlink:href="#bsBench" transform="translate(135.5 -10)rotate(90)"/>
+      <use xlink:href="#bsBench" transform="translate(135.5 -51)rotate(270)"/>
+      <use xlink:href="#bsBench" transform="translate(176.5 -10)rotate(90)"/>
+      <use xlink:href="#bsBench" transform="translate(176.5 -51)rotate(270)"/>
+      <use xlink:href="#bsBench" transform="translate(217.5 -10)rotate(90)"/>
+      <use xlink:href="#bsBench" transform="translate(217.5 -51)rotate(270)"/>
+      <use xlink:href="#bsBench" transform="translate(258.5 -10)rotate(90)"/>
+      <use xlink:href="#bsBench" transform="translate(258.5 -51)rotate(270)"/>
+      <use xlink:href="#bsBench" transform="translate(299.5 -10)rotate(90)"/>
+      <use xlink:href="#bsBench" transform="translate(299.5 -51)rotate(270)"/>
+    </g>
+    <!-- Clubhouse and separate covered patio. -->
+    <g id="bsClub">
+      <path d="M-10-57L-4-50H67L76-57V-122L70-127H-10Z" fill="#324937" opacity=".16"/>
+      <rect x="-10" y="-127" width="70" height="70" fill="#fffdf4" stroke="#73816e" stroke-width="1"/>
+      <rect x="-7.5" y="-124.5" width="65" height="65" fill="#ebe9df" stroke="#aaa998" stroke-width=".55"/>
+      <path d="M-7.5-124.5L25-92L57.5-124.5M-7.5-59.5L25-92L57.5-59.5" fill="none" stroke="#c5c3b6" stroke-width=".65"/>
+      <path d="M-10-57H60M-10-57V-127" stroke="#647b78" fill="none" stroke-width="1.55" stroke-dasharray="6 1"/>
+      <rect x="60" y="-127" width="10" height="70" fill="#e3e0d8" stroke="#727d70" stroke-width=".63"/>
+      <path d="M65-127V-57" stroke="#fcfaf1" stroke-width="8" stroke-dasharray="9 1"/>
+      <path d="M70-126V-57" fill="none" stroke="#344c40" stroke-width="1.1" stroke-dasharray="1 12.6"/>
+    </g>
+    <!-- Nine open-air tennis courts, six padel courts and six pickleball courts. -->
+    <g id="bsCourts">
+      <path d="M0 0H480V120H0Z M324-127H384V-7H324Z M390-127H480V-7H390Z" fill="url(#bsTurf)"/>
+      <path d="M0 0H480V120H0Z M324-127H384V-7H324Z M390-127H480V-7H390Z" fill="url(#bsGround)" opacity=".28"/>
+      <path d="M0 120H480L484 124H4Z M480 120V0L484 4V124Z M0 0H480V4H4Z M0 0V120L4 124V4Z M324-127V-7L328-3V-123H480V-127Z M480-127V-7L484-3V-123Z" fill="#123524" opacity=".16"/>
+      <rect x="384" y="-127" width="6" height="120" fill="url(#bsStone)"/>
+      <use xlink:href="#bsTennis" x="30" y="60" id="tennis-1"/>
+      <use xlink:href="#bsTennis" x="90" y="60" id="tennis-2"/>
+      <use xlink:href="#bsTennis" x="150" y="60" id="tennis-3"/>
+      <use xlink:href="#bsTennis" x="210" y="60" id="tennis-4"/>
+      <use xlink:href="#bsTennis" x="270" y="60" id="tennis-5"/>
+      <use xlink:href="#bsTennis" x="330" y="60" id="tennis-6"/>
+      <use xlink:href="#bsTennis" x="390" y="60" id="tennis-7"/>
+      <use xlink:href="#bsTennis" x="450" y="60" id="tennis-8"/>
+      <use xlink:href="#bsTennis" x="354" y="-67" id="tennis-9"/>
+      <use xlink:href="#bsPadel" x="94.5" y="-93" id="padel-1"/>
+      <use xlink:href="#bsPadel" x="135.5" y="-93" id="padel-2"/>
+      <use xlink:href="#bsPadel" x="176.5" y="-93" id="padel-3"/>
+      <use xlink:href="#bsPadel" x="217.5" y="-93" id="padel-4"/>
+      <use xlink:href="#bsPadel" x="258.5" y="-93" id="padel-5"/>
+      <use xlink:href="#bsPadel" x="299.5" y="-93" id="padel-6"/>
+      <use xlink:href="#bsPickle" x="405" y="-37" id="pickleball-1"/>
+      <use xlink:href="#bsPickle" x="435" y="-37" id="pickleball-2"/>
+      <use xlink:href="#bsPickle" x="465" y="-37" id="pickleball-3"/>
+      <use xlink:href="#bsPickle" x="405" y="-97" id="pickleball-4"/>
+      <use xlink:href="#bsPickle" x="435" y="-97" id="pickleball-5"/>
+      <use xlink:href="#bsPickle" x="465" y="-97" id="pickleball-6"/>
+    </g>
+    <g id="bsGlass" stroke="#153b39" fill="none" stroke-linecap="square">
+      <path d="M0 0L28 0M32 0L88 0M92 0L148 0M152 0L208 0M212 0L268 0M272 0L328 0M332 0L388 0M392 0L448 0M452 0L480 0M480 0L480 120M480 120L0 120M0 120L0 0" stroke-width="1.34"/><path d="M28 0L32 0M88 0L92 0M148 0L152 0M208 0L212 0M268 0L272 0M328 0L332 0M388 0L392 0M448 0L452 0" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M60 0L60 20" stroke-width="1.34"/>
+      <path d="M60 120L60 100" stroke-width="1.34"/>
+      <path d="M120 0L120 20" stroke-width="1.34"/>
+      <path d="M120 120L120 100" stroke-width="1.34"/>
+      <path d="M180 0L180 20" stroke-width="1.34"/>
+      <path d="M180 120L180 100" stroke-width="1.34"/>
+      <path d="M240 0L240 20" stroke-width="1.34"/>
+      <path d="M240 120L240 100" stroke-width="1.34"/>
+      <path d="M300 0L300 20" stroke-width="1.34"/>
+      <path d="M300 120L300 100" stroke-width="1.34"/>
+      <path d="M360 0L360 20" stroke-width="1.34"/>
+      <path d="M360 120L360 100" stroke-width="1.34"/>
+      <path d="M420 0L420 20" stroke-width="1.34"/>
+      <path d="M420 120L420 100" stroke-width="1.34"/>
+      <path d="M324 -127L385 -127M389 -127L480 -127M480 -127L480 -69M480 -65L480 -7M480 -7L389 -7M385 -7L356 -7M352 -7L324 -7M324 -7L324 -127" stroke-width="1.34"/><path d="M385 -127L389 -127M480 -69L480 -65M389 -7L385 -7M356 -7L352 -7" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M384 -112L384 -69M384 -65L384 -22" stroke-width="0.83"/><path d="M384 -69L384 -65" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M390 -112L390 -99M390 -95L390 -39M390 -35L390 -22" stroke-width="0.83"/><path d="M390 -99L390 -95M390 -39L390 -35" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M390 -67L403 -67M407 -67L433 -67M437 -67L463 -67M467 -67L480 -67" stroke-width="0.83"/><path d="M403 -67L407 -67M433 -67L437 -67M463 -67L467 -67" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M420 -7L420 -35M420 -39L420 -67" stroke-width="0.83"/><path d="M420 -35L420 -39" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M450 -7L450 -35M450 -39L450 -67" stroke-width="0.83"/><path d="M450 -35L450 -39" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M420 -127L420 -99M420 -95L420 -67" stroke-width="0.83"/><path d="M420 -99L420 -95" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+      <path d="M450 -127L450 -99M450 -95L450 -67" stroke-width="0.83"/><path d="M450 -99L450 -95" stroke-width=".5" stroke-dasharray=".45 1.14"/>
+    </g>
+    <g id="open"/>
+    <g id="roofs">
+      <g id="padel-canopy">
+        <use xlink:href="#bsBay" transform="translate(97.1 -93) scale(1.005 1.0286)"/>
+        <use xlink:href="#bsBay" transform="translate(137.3 -93) scale(1.005 1.0286)"/>
+        <use xlink:href="#bsBay" transform="translate(177.5 -93) scale(1.005 1.0286)"/>
+        <use xlink:href="#bsBay" transform="translate(217.7 -93) scale(1.005 1.0286)"/>
+        <use xlink:href="#bsBay" transform="translate(257.9 -93) scale(1.005 1.0286)"/>
+        <rect x="77" y="-129" width="201" height="72" fill="none" stroke="#fbf6dd" stroke-width="1.85"/>
+        <rect x="77" y="-129" width="201" height="72" fill="none" stroke="#586150" stroke-width=".7"/>
+        <path d="M117.2 -129v72M157.4 -129v72M197.6 -129v72M237.8 -129v72" fill="none" stroke="#fffbe4" stroke-width="1.6"/>
+        <use xlink:href="#bsColumn" x="77" y="-129"/>
+        <use xlink:href="#bsColumn" x="77" y="-57"/>
+        <use xlink:href="#bsColumn" x="117.2" y="-129"/>
+        <use xlink:href="#bsColumn" x="117.2" y="-57"/>
+        <use xlink:href="#bsColumn" x="157.4" y="-129"/>
+        <use xlink:href="#bsColumn" x="157.4" y="-57"/>
+        <use xlink:href="#bsColumn" x="197.6" y="-129"/>
+        <use xlink:href="#bsColumn" x="197.6" y="-57"/>
+        <use xlink:href="#bsColumn" x="237.8" y="-129"/>
+        <use xlink:href="#bsColumn" x="237.8" y="-57"/>
+        <use xlink:href="#bsColumn" x="278" y="-129"/>
+        <use xlink:href="#bsColumn" x="278" y="-57"/>
+      </g>
+      <g id="pickleball-canopy">
+        <use xlink:href="#bsBay" transform="translate(402.8333 -98) scale(0.7917 0.8857)"/>
+        <use xlink:href="#bsBay" transform="translate(402.8333 -36) scale(0.7917 0.8857)"/>
+        <use xlink:href="#bsBay" transform="translate(434.5 -98) scale(0.7917 0.8857)"/>
+        <use xlink:href="#bsBay" transform="translate(434.5 -36) scale(0.7917 0.8857)"/>
+        <use xlink:href="#bsBay" transform="translate(466.1667 -98) scale(0.7917 0.8857)"/>
+        <use xlink:href="#bsBay" transform="translate(466.1667 -36) scale(0.7917 0.8857)"/>
+        <rect x="387" y="-129" width="95" height="124" fill="none" stroke="#fbf6dd" stroke-width="1.85"/>
+        <rect x="387" y="-129" width="95" height="124" fill="none" stroke="#586150" stroke-width=".7"/>
+        <path d="M418.6667 -129v124M450.3333 -129v124M387 -67h95" fill="none" stroke="#fffbe4" stroke-width="1.6"/>
+        <use xlink:href="#bsColumn" x="387" y="-129"/>
+        <use xlink:href="#bsColumn" x="387" y="-67"/>
+        <use xlink:href="#bsColumn" x="387" y="-5"/>
+        <use xlink:href="#bsColumn" x="418.6667" y="-129"/>
+        <use xlink:href="#bsColumn" x="418.6667" y="-67"/>
+        <use xlink:href="#bsColumn" x="418.6667" y="-5"/>
+        <use xlink:href="#bsColumn" x="450.3333" y="-129"/>
+        <use xlink:href="#bsColumn" x="450.3333" y="-67"/>
+        <use xlink:href="#bsColumn" x="450.3333" y="-5"/>
+        <use xlink:href="#bsColumn" x="482" y="-129"/>
+        <use xlink:href="#bsColumn" x="482" y="-67"/>
+        <use xlink:href="#bsColumn" x="482" y="-5"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+/* Context help stays out of the photograph until a control receives attention. */
+#tourHelp svg{width:20px;height:20px;stroke-width:2.2}
+.tourHint{
+  position:fixed;z-index:20;width:max-content;max-width:min(248px,calc(100vw - 16px));
+  padding:10px 13px;background:var(--cream);color:var(--pine);border-radius:10px;
+  font:500 13px/1.42 var(--ui);text-align:left;letter-spacing:0;text-wrap:pretty;
+  box-shadow:0 3px 22px #04161142;animation:tip-in .16s ease-out
+}
+dialog .tourHint{background:var(--pine);color:var(--cream)}
+.tourHint:before{content:"";position:absolute;inset:100% 0 auto;height:11px}
+.tourHint:after{
+  content:"";position:absolute;left:var(--tipArrow);bottom:0;width:10px;height:10px;
+  background:inherit;transform:translate(-50%,50%) rotate(45deg)
+}
+.tipBelow:before{inset:auto 0 100%}
+.tipBelow:after{top:0;transform:translate(-50%,-50%) rotate(45deg)}
+@keyframes tip-in{from{opacity:0}to{opacity:1}}
+
+#tourTips{
+  width:min(470px,94vw);padding:0 26px 12px;max-height:92dvh;background:var(--cream);
+  box-shadow:0 24px 96px #03100c55
+}
+.tipsHeading{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:22px 0 8px;position:sticky;top:0;background:var(--cream);z-index:1
+}
+.tipsHeading h2{font-size:42px;line-height:1}
+.tipsHeading .icon{background:#0d342711;color:var(--pine);width:39px;height:39px}
+.tipsHeading .icon:hover{background:#12332522}
+#tipsIntro{font-size:15px;line-height:1.4;max-width:40ch;color:#40594f;margin-bottom:21px;text-wrap:pretty}
+#tourTips nav{display:grid}
+#tourTips [data-open]{
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;width:100%;padding:15px 6px;
+  text-align:left;justify-items:start;align-items:center;border-top:1px solid #0c271d25;color:var(--pine)
+}
+#tourTips [data-open=play]{
+  padding:17px 15px;border-radius:14px;border:0;background:var(--pine);
+  color:var(--cream);margin-bottom:5px
+}
+#tourTips [data-open=guide]{border-top:0}
+#tourTips [data-open] strong{font-size:16px;line-height:1.25;font-weight:550}
+#tourTips [data-open] small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:#456156;text-wrap:pretty}
+#tourTips [data-open=play] small{color:#d6e3d9}
+#tourTips [data-open]>.tipsSymbol{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0e392511}
+#tourTips [data-open=play]>.tipsSymbol{background:var(--brass);color:var(--pine)}
+#tourTips [data-open=play]:hover{background:#25483e}
+#tourTips [data-open]:hover>.tipsSymbol{background:var(--brass)}
+#tourTips [data-open]>svg{width:17px;opacity:.83}
+#tourTips button:focus-visible{outline-color:#af7417;outline-offset:2px}
+
+@media(max-width:550px){
+  #tour .actions{gap:4px}
+  #tour .actions .action{padding-inline:8px}
+  #tour .actions .icon{width:36px;height:36px}
+  #tour .actions .icon svg{width:17px;height:17px}
+}
+@media(max-width:390px){
+  #tour header{gap:4px}
+  #tour .actions .action{padding-inline:7px}
+  #tour .actions .icon{width:33px;height:35px}
+}
+@media(max-width:354px){
+  #tour .actions{gap:3px}
+  #tour .actions .action{padding-inline:5px}
+  #tour .actions .icon{width:29px}
+}
+@media(max-width:500px),(max-height:660px){
+  #tourTips{padding:0 17px 6px}
+  .tipsHeading{padding:12px 0 6px}
+  .tipsHeading h2{font-size:35px}
+  #tipsIntro{font-size:14px;margin-bottom:13px}
+  #tourTips [data-open]{padding:12px 3px;gap:10px}
+  #tourTips [data-open=play]{padding:13px 11px}
+  #tourTips [data-open] strong{font-size:15px}
+  #tourTips [data-open] small{font-size:12.5px}
+  #tourTips [data-open]>.tipsSymbol{width:31px;height:31px}
+  #tourTips [data-open]>svg{width:15px}
+}
+@media(max-width:370px) and (max-height:610px){
+  #tourTips [data-open]{padding-block:7px}
+  #tourTips [data-open=play]{padding-block:11px}
+}
+@media(min-width:550px) and (max-height:480px) and (orientation:landscape){
+  #tourTips{width:min(96vw,780px);max-height:96dvh;padding-inline:14px}
+  .tipsHeading{padding:6px 0 0}
+  .tipsHeading h2{font-size:31px}
+  #tipsIntro{max-width:none;margin-bottom:8px}
+  #tourTips nav{grid-template-columns:1fr 1fr;column-gap:16px}
+  #tourTips [data-open]{padding:7px 0;gap:7px}
+  #tourTips [data-open=play]{padding:7px 10px;grid-column:span 2}
+  #tourTips [data-open=plan]{border-top:0}
+  #tourTips [data-open] small{margin-top:1px;line-height:1.25}
+}
