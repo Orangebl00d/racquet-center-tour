@@ -153,7 +153,7 @@
     'See how the enclosure looks from the sidewalk.',
     'Look across the glass dividers from the baseline.',
     'See open-air tennis between the two roofs.',
-    'See the five covered padel courts beside the walkway.',
+    'See clear padel glass on the right and tinted PICKLEGLASS across the lawn.',
     'Step beneath the canopy over six pickleball courts.'
   ];
   const stops = [...document.querySelectorAll('#stops .stop')];

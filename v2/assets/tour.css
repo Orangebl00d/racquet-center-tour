@@ -41,6 +41,9 @@ header{align-self:start;z-index:5;padding-top:var(--top)}
 .pair.show{opacity:1}
 .pair img{width:100%;height:100%;object-fit:cover;object-position:var(--position,50%) 50%}
 .fence{clip-path:inset(0 calc(100% - var(--split,0%)) 0 0)}
+@media(max-width:380px){
+  #tour #reveal .compareLabels button{padding:0 8px;font-size:10px}
+}
 #curtain{pointer-events:none;background:linear-gradient(180deg,#041411a6 0%,#04140f44 13%,transparent 26%),linear-gradient(0deg,#071d18fa 0%,#091a15ad 12%,#101c161a 31%,transparent 39%)}
 #narrative{z-index:3;align-self:end;align-items:flex-end;padding-bottom:clamp(23px,4vh,52px);gap:18px}
 #story{max-width:760px;text-shadow:0 1px 8px #061b1599}
@@ -435,9 +438,9 @@ dd{font-weight:600}
 @media(min-width:761px) and (orientation:landscape){
   #tour:not(.focus) #sliderLine{mask-image:linear-gradient(black 0%,black 65%,transparent 87%)}
 }
+/* The alternative here is across the lawn, at the left edge of the padel view. */
+#tour.comparison:not(.focus) .pair[data-view=padel] img{object-position:7% 50%}
 @media(orientation:portrait){
-  /* The alternative here is across the lawn, at the left edge of the padel view. */
-  #tour.comparison:not(.focus) .pair[data-view=padel] img{object-position:7% 50%}
   #tour.comparison:not(.focus) .pair[data-view=pickleball] img{object-position:68% 50%}
 }
 #tour.comparison #curtain{background:linear-gradient(180deg,#051c17a3,transparent 21%),linear-gradient(0deg,#031611ef 0%,#0316118c 11%,transparent 32%)}

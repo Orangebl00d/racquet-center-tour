@@ -37,7 +37,11 @@ window.dressSite = function(T,world,stills){
         m.map=cement;m.roughness=1;
       }
       if(key.startsWith('court:')) {m.roughness=.88;m.color.setRGB(.92,.94,.98)}
-      if(o.userData.glass){m.envMapIntensity=.84;m.roughness=.085}
+      if(o.userData.glass){
+        const tint=/^glass:pct(\d+):/.exec(key);
+        if(tint)m.opacity=Number(tint[1])/100;
+        m.envMapIntensity=.84;m.roughness=.085;
+      }
       if(key==='netTape') m.color.set('#eeeae0');
       if(key==='palmLeaf'||key==='leaf'||key==='leafDark'){o.visible=!window.addLandscape}
       if(m.userData.daylight)m.emissiveIntensity=.57;

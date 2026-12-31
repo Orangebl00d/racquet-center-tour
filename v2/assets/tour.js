@@ -11,17 +11,17 @@
      text:'Fly from the street to the courts, or select a marker to look around.',
      alt:'An aerial view of the entire center, with separate roofs over padel and pickleball.', point:[49.65,59.1], crop:.50},
     {id:'street', name:'Street', title:'From the sidewalk', eyebrow:'Along the north edge',
-     text:'PICKLEGLASS keeps all eight street-facing tennis courts in view. Compare the same stretch of sidewalk with a windscreen.',
+     text:'Tinted PICKLEGLASS lines all eight street-facing tennis courts. Compare the view from the sidewalk with a windscreen.',
      alt:'The sidewalk and the long tennis enclosure facing the neighborhood.', point:[28.6,7.27], crop:.47},
     {id:'court', name:'Tennis', title:'From the baseline', eyebrow:'Tennis · Court 4',
-     text:'At each baseline, 10 ft glass panels help stop stray balls. The middle of each sideline stays open between courts.',
+     text:'The darker tint behind each baseline gives players a consistent backdrop for tracking the ball. The middle of each sideline stays open.',
      alt:'The view across tennis court four toward the two canopies beyond.', point:[44.74,31.82], crop:.54},
     {id:'ninth', name:'Court 9', title:'Open to the sky', eyebrow:'Tennis · Court 9',
      text:'On the left, a walkway lined with low PICKLEGLASS separates open-air tennis from covered pickleball.',
      alt:'The ninth tennis court, fully uncovered, between the two banks of courts.', point:[70,70.3], crop:.50},
     {id:'padel', name:'Padel', title:'Beside the clubhouse', eyebrow:'Six padel courts',
-     text:'Players have a choice of five shaded padel courts and one open-air court beside tennis court 9.',
-     alt:'Padel courts beside the landscaped walkway, with seating at the edge.', point:[38.86,78.18], crop:.58},
+     text:'All six padel courts have clear glass. Across the lawn, tinted PICKLEGLASS surrounds the tennis courts.',
+     alt:'Clear padel glass on the right and tinted PICKLEGLASS around tennis across the lawn.', point:[38.86,78.18], crop:.58},
     {id:'pickleball', name:'Pickleball', title:'Under the canopy', eyebrow:'Six pickleball courts',
      text:'One canopy covers six courts. Four-foot PICKLEGLASS dividers help stop stray balls without blocking the view across games.',
      alt:'The view across the covered pickleball courts.', point:[84.21,70.3], crop:.51}
@@ -29,8 +29,8 @@
   const highlights = [
     {index:1,name:'Street view',title:'Watch from the sidewalk',
      detail:'PICKLEGLASS is designed to reduce court noise while keeping the game visible from the street.'},
-    {index:2,name:'Tennis',title:'A clear view across courts',
-     detail:'Ten-foot glass panels at the baselines help contain stray balls. Spectators can still follow play through the glass.'},
+    {index:2,name:'Tennis',title:'A darker backdrop for the ball',
+     detail:'Ten-foot PICKLEGLASS panels help contain stray balls. The deeper tint behind each baseline helps the ball stand out.'},
     {index:5,name:'Pickleball',title:'Six games under one roof',
      detail:'Four-foot glass dividers help keep loose balls out of neighboring games without blocking the view across courts.'},
     {index:3,name:'Canopies',title:'Shade for 11 courts',
@@ -136,13 +136,14 @@
     });
     $('dragTip').hidden=touchedSplit || percent<22 || percent>78;
     if (compare && chapter<0){
-      text('heading',scenes[current].name+' · '+(percent===100?'Chain link':percent===0?'PICKLEGLASS':'Side by side'));
+      const label=scenes[current].id==='padel'?'Tennis wall':scenes[current].name;
+      text('heading',label+' · '+(percent===100?'Chain link':percent===0?'PICKLEGLASS':'Side by side'));
       text('summary',[
         'Follow the long wall along the street. Glass opens up the view of the tennis courts.',
         'Watch the tennis courts come into view as you move the divider to the left.',
         'Look beyond the net to see how the glass changes the view from the baseline.',
         'Look at the walls behind both baselines of the open tennis court.',
-        'Look left across the lawn toward tennis. The padel enclosure stays the same.',
+        'Compare the tennis enclosure on the left. The padel glass on the right stays clear in both views.',
         'Compare the view through the dividers and out to the gardens beyond the courts.'
       ][current]);
     }
@@ -154,6 +155,11 @@
     cancelAnimationFrame(sweep);
     const guided=chapter>=0;
     const home=!current && !compare && !live;
+    // Both alternatives retain the clear padel kit. Name the wall that changes.
+    const besidePadel=s.id==='padel';
+    text('glassLabel',besidePadel?'Tennis · Tinted glass':'Tinted PICKLEGLASS™');
+    text('meshLabel',besidePadel?'Tennis · Chain link':'Chain link + windscreen');
+    text('compareLabel',besidePadel?'Compare tennis wall':'Compare glass');
     view.classList.toggle('guided',guided);
     view.classList.toggle('home',home);
     dockPlayer();
@@ -256,7 +262,14 @@
     percent = n;
     render();
   }
-  on('compare',()=>setCompare(true));
+  // In the padel view only the tennis wall at the far left changes material.
+  // Start the comparison on that wall, accounting for the 7% cover crop.
+  function splitPosition(){
+    if(scenes[current].id!=='padel') return 50;
+    const {clientWidth:w,clientHeight:h}=$('scene');
+    return Math.min(48,Math.round(7+9*Math.max(1,h*16/(9*w))));
+  }
+  on('compare',()=>setCompare(true,splitPosition()));
   on('finish',()=>{setCompare(false);$('compare').focus()});
   function chooseSplit(value,write=true){
     pause();
@@ -295,7 +308,10 @@
   surface.addEventListener('lostpointercapture',e=>{
     if(dragging===e.pointerId){dragging=null;updateURL()}
   });
-  all('[data-split]').forEach(node=>node.addEventListener('click',()=>chooseSplit(+node.dataset.split)));
+  all('[data-split]').forEach(node=>node.addEventListener('click',()=>{
+    const value=Number(node.dataset.split);
+    chooseSplit(value===50?splitPosition():value);
+  }));
   on('prev',()=>step(-1));
   on('next',()=>step(1));
   function dockPlayer(){

@@ -48,11 +48,18 @@
     frames=scenes.map(({id,alt},i)=>{
       const node = photos[i], tile = thumbs[i];
       const glass=image(alt,'glass'), fence=image('','fence');
-      node.append(glass,fence);
+      // Use the exact same optical crop as the photo. The fence side always
+      // occludes the tinted layer, including during the animated comparison.
+      const panes=image('','glazing');
+      panes.src=window.glazing.url(id);
+      node.append(glass,panes,fence);
       const thumb = tile.querySelector('img');
       thumb.alt='';
       thumb.decoding='async';
       thumb.fetchPriority='low';
+      const paneThumb=image('','glazing');
+      paneThumb.src=panes.src;
+      thumb.after(paneThumb);
       const frame={id,node,glass,fence,thumb};
       const anticipate=()=>warm(frame,document.getElementById('tour').classList.contains('comparison'));
       tile.addEventListener('pointerenter',anticipate);

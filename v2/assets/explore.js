@@ -19,7 +19,7 @@
     </style>
     <body>
       <div id="stage"></div>
-      <img id="stillGlass" class="still" alt=""><img id="stillFence" class="still" alt="">
+      <img id="stillGlass" class="still" alt=""><img id="panes" class="still" alt=""><img id="stillFence" class="still" alt="">
       <div id="touch" aria-label="Drag to look around. Use W, A, S and D to move."></div>
       <div hidden>
         <div id="proj"></div><span id="brandProduct"></span><i id="brandSep"></i>
@@ -39,6 +39,10 @@
   // Only the embedded document needs these two translations. Its renderer is
   // otherwise identical to the hosted edition, with no change to walk.js.
   function usePackedData(frame, asset) {
+    const plate=frame.document.getElementById('stillGlass');
+    const panes=frame.document.getElementById('panes');
+    new frame.MutationObserver(()=>{panes.style.opacity=plate.style.opacity})
+      .observe(plate,{attributes:true,attributeFilter:['style']});
     const local = path => typeof path === 'string' && path.startsWith('data/') ? asset(path) : path;
     const fetchFile = frame.fetch.bind(frame);
     frame.fetch = (input, init) => fetchFile(local(input), init);
@@ -46,7 +50,14 @@
     const src = Object.getOwnPropertyDescriptor(prototype, 'src');
     Object.defineProperty(prototype, 'src', {
       ...src,
-      set(path) { src.set.call(this, local(path)); }
+      set(path) {
+        if(this===plate){
+          const id=/stills\/([\w-]+)\.jpg$/.exec(path)?.[1];
+          if(id) src.set.call(panes,window.glazing.url(id));
+          else panes.removeAttribute('src');
+        }
+        src.set.call(this, local(path));
+      }
     });
   }
 

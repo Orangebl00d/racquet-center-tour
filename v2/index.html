@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="assets/tour.css">
   <link rel="stylesheet" href="assets/hints.css">
   <script>window.asset = path => path</script>
+  <script defer src="assets/glazing.js"></script>
   <script defer src="assets/pictures.js"></script>
   <script defer src="assets/flights.js"></script>
   <script defer src="assets/explore.js"></script>
@@ -61,7 +62,7 @@
       <div id="reveal" hidden>
         <div id="sliderLine"><span><svg><use href="#i-split"/></svg></span><b id="dragTip">Drag to compare</b></div>
         <input type="range" min="0" max="100" value="50" id="split" aria-label="Amount of chain link visible">
-        <div class="compareLabels"><button data-split="100">Chain link + windscreen</button><button data-split="0">PICKLEGLASS™</button></div>
+        <div class="compareLabels"><button id="meshLabel" data-split="100">Chain link + windscreen</button><button id="glassLabel" data-split="0">Tinted PICKLEGLASS™</button></div>
       </div>
       <div id="walkControls" hidden>
         <div class="modelTools"><button id="reset" class="action"><svg><use href="#i-reset"/></svg>Reset view</button>
@@ -79,7 +80,7 @@
       </section>
       <div id="responses">
         <button id="section" class="action secondary" hidden><svg><use href="#i-section"/></svg>Roof coverage</button>
-        <button id="compare" class="primary"><svg><use href="#i-compare"/></svg><span>Compare glass</span></button>
+        <button id="compare" class="primary"><svg><use href="#i-compare"/></svg><span id="compareLabel">Compare glass</span></button>
         <button id="play" class="primary" aria-label="Play flythrough"><span class="round"><svg><use href="#i-play"/></svg></span><span id="playLabel">Play flythrough</span></button>
         <div id="comparing" hidden>
           <div class="chooser" role="group" aria-label="Choose enclosure">
